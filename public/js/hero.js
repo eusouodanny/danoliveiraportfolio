@@ -12,6 +12,13 @@ const PATHS = {
     'M89.0 118.0L282.0 118.0Q363.0 118.0 363.0 199.0L363.0 199.0Q363.0 280.0 282.0 280.0L89.0 280.0Q8.0 280.0 8.0 199.0L8.0 199.0Q8.0 118.0 89.0 118.0ZM224.0 199.0a58 58 0 1 0 116 0a58 58 0 1 0 -224.0 0Z',
 };
 
+const SUBPATH_COUNT = {
+  design: 2,
+  audiovisual: 8,
+  fotografia: 5,
+  contato: 2,
+};
+
 const AUTOPLAY_MS = 3000;
 const RESUME_MS = 7000;
 
@@ -52,6 +59,7 @@ export function initHero({ onSeeWorks, onStartProject } = {}) {
 
   let S = 150;
   let cur = 0;
+  let currentKey = 'design';
   let jel = [0, 1, 1];
   let morphGen = 0;
   let activeTween = null;
@@ -84,6 +92,9 @@ export function initHero({ onSeeWorks, onStartProject } = {}) {
   // ---------- Animações extras por categoria ----------
   const resetExtras = () => {
     clapGroup.hidden = true;
+    clapGroup.style.display = 'none';
+    clapBody.removeAttribute('d');
+    clapArm.removeAttribute('d');
     pathEl.style.display = '';
     clapArm.getAnimations().forEach((a) => a.cancel());
     flashEl.getAnimations().forEach((a) => a.cancel());
@@ -97,6 +108,7 @@ export function initHero({ onSeeWorks, onStartProject } = {}) {
     clapArm.setAttribute('d', PATHS.audiovisual);
     pathEl.style.display = 'none';
     clapGroup.hidden = false;
+    clapGroup.style.display = '';
     const anim = clapArm.animate(
       [
         { transform: 'rotate(0deg)' },
@@ -109,6 +121,9 @@ export function initHero({ onSeeWorks, onStartProject } = {}) {
     anim.onfinish = () => {
       if (gen === morphGen) {
         clapGroup.hidden = true;
+        clapGroup.style.display = 'none';
+        clapBody.removeAttribute('d');
+        clapArm.removeAttribute('d');
         pathEl.style.display = '';
       }
     };
@@ -172,6 +187,8 @@ export function initHero({ onSeeWorks, onStartProject } = {}) {
   };
 
   const morphTo = (key, dir = 1) => {
+    const prevKey = currentKey;
+    currentKey = key;
     const gen = ++morphGen;
     resetExtras();
     if (activeTween) { activeTween.kill(); activeTween = null; }
@@ -187,7 +204,8 @@ export function initHero({ onSeeWorks, onStartProject } = {}) {
     // Deformação tipo massa de modelar durante a troca
     jelSpring.kick([dir * 260, 1.35, -1.2]);
 
-    if (gsapInstance) {
+    const sameSubpaths = SUBPATH_COUNT[prevKey] === SUBPATH_COUNT[key];
+    if (gsapInstance && sameSubpaths) {
       try {
         activeTween = gsapInstance.to(pathEl, {
           duration: 0.9,
@@ -195,6 +213,7 @@ export function initHero({ onSeeWorks, onStartProject } = {}) {
           ease: 'elastic.out(1, 0.58)',
           onComplete: () => {
             activeTween = null;
+            pathEl.setAttribute('d', PATHS[key]);
             triggerExtra(key, gen);
           },
         });
