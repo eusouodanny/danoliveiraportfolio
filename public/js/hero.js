@@ -9,14 +9,14 @@ const PATHS = {
   fotografia:
     'M50.0 150.0L111.8 150.0Q118.0 150.0 120.8 144.5L138.1 109.7Q142.0 102.0 150.7 102.0L221.3 102.0Q230.0 102.0 233.9 109.7L251.2 144.5Q254.0 150.0 260.2 150.0L321.0 150.0Q355.0 150.0 355.0 184.0L355.0 316.0Q355.0 350.0 321.0 350.0L50.0 350.0Q16.0 350.0 16.0 316.0L16.0 184.0Q16.0 150.0 50.0 150.0ZM298.0 172.0L324.0 172.0Q330.0 172.0 330.0 178.0L330.0 184.0Q330.0 190.0 324.0 190.0L298.0 190.0Q292.0 190.0 292.0 184.0L292.0 178.0Q292.0 172.0 298.0 172.0ZM93.0 252.0a92 92 0 1 0 184 0a92 92 0 1 0 -184 0ZM115.0 252.0a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM147.0 228.0a16 16 0 1 0 32 0a16 16 0 1 0 -32 0Z',
   contato:
-    'M89.0 118.0L282.0 118.0Q363.0 118.0 363.0 199.0L363.0 199.0Q363.0 280.0 282.0 280.0L89.0 280.0Q8.0 280.0 8.0 199.0L8.0 199.0Q8.0 118.0 89.0 118.0ZM224.0 199.0a58 58 0 1 0 116 0a58 58 0 1 0 -224.0 0Z',
+    'M192 26C288 26 350 96 350 184C350 280 278 368 158 368C122 368 92 372 72 366C60 362 66 346 76 326C84 310 78 296 62 280C36 254 22 220 22 184C22 96 96 26 192 26Z',
 };
 
 const SUBPATH_COUNT = {
   design: 2,
   audiovisual: 8,
   fotografia: 5,
-  contato: 2,
+  contato: 1,
 };
 
 const AUTOPLAY_MS = 3000;
@@ -47,6 +47,7 @@ export function initHero({ onSeeWorks, onStartProject } = {}) {
   const clapGroup = hero.querySelector('[data-clap]');
   const clapBody = hero.querySelector('[data-clap-body]');
   const clapArm = hero.querySelector('[data-clap-arm]');
+  const dotsGroup = hero.querySelector('[data-dots]');
   const flashEl = hero.querySelector('[data-flash]');
   const stage = hero.querySelector('[data-stage]');
   const panel = hero.querySelector('[data-panel]');
@@ -95,8 +96,11 @@ export function initHero({ onSeeWorks, onStartProject } = {}) {
     clapGroup.style.display = 'none';
     clapBody.removeAttribute('d');
     clapArm.removeAttribute('d');
+    dotsGroup.hidden = true;
+    dotsGroup.style.display = 'none';
     pathEl.style.display = '';
     clapArm.getAnimations().forEach((a) => a.cancel());
+    dotsGroup.getAnimations().forEach((a) => a.cancel());
     flashEl.getAnimations().forEach((a) => a.cancel());
     svg.getAnimations().forEach((a) => a.cancel());
     flashEl.style.opacity = '0';
@@ -149,9 +153,22 @@ export function initHero({ onSeeWorks, onStartProject } = {}) {
     );
   };
 
+  const playBubbleDots = (gen) => {
+    if (gen !== morphGen) return;
+    dotsGroup.hidden = false;
+    dotsGroup.style.display = '';
+    if (!reducedMotion.matches) {
+      dotsGroup.animate(
+        [{ opacity: 0, transform: 'scale(0.6)' }, { opacity: 1, transform: 'scale(1)' }],
+        { duration: 260, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }
+      );
+    }
+  };
+
   const triggerExtra = (key, gen) => {
     if (key === 'audiovisual') playClap(gen);
     else if (key === 'fotografia') playCameraFlash(gen);
+    else if (key === 'contato') playBubbleDots(gen);
   };
 
   // ---------- Morphing da forma ----------
@@ -197,6 +214,7 @@ export function initHero({ onSeeWorks, onStartProject } = {}) {
     if (reducedMotion.matches) {
       jelSpring.jump([0, 1, 1]);
       pathEl.setAttribute('d', PATHS[key]);
+      if (key === 'contato') playBubbleDots(gen);
       shape.animate([{ opacity: 0.45 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
       return;
     }
