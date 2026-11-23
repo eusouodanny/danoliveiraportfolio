@@ -92,7 +92,22 @@
         <div class="hero__stage" aria-hidden="true" data-stage>
           <div class="hero__float">
             <div class="shape" data-shape>
-              <span class="shape__hole" data-hole></span>
+              <svg class="shape__svg" viewBox="0 0 371.28 397.68" fill-rule="evenodd" aria-hidden="true" data-svg>
+                <defs>
+                  <clipPath id="clap-body-clip">
+                    <rect x="-40" y="158" width="460" height="280" />
+                  </clipPath>
+                  <clipPath id="clap-arm-clip">
+                    <rect x="-40" y="-40" width="460" height="198" />
+                  </clipPath>
+                </defs>
+                <path class="shape__path" data-path d="M135.56 98.1c94.46,-35.29 162.52,156.05 71.21,193.97 -95.5,39.79 -161.16,-160.37 -71.21,-193.97zm-57.99 -93.85c-104.11,22.11 -75.34,78.71 -69.56,159.62 2.24,31.28 4.92,50.24 2.17,90.07 -1.84,26.62 -9.38,62.01 0.98,87.54 51.92,127.89 376.07,21.02 359.5,-155.09 -4,-42.53 -25.95,-81.69 -57.56,-109.88 -53.35,-47.57 -150.11,-90.39 -235.53,-72.25z" />
+                <g class="shape__clap" data-clap hidden>
+                  <path class="shape__path" clip-path="url(#clap-body-clip)" data-clap-body />
+                  <path class="shape__path shape__clap-arm" clip-path="url(#clap-arm-clip)" data-clap-arm />
+                </g>
+                <circle class="shape__flash" cx="163" cy="228" r="17" data-flash />
+              </svg>
             </div>
           </div>
         </div>
