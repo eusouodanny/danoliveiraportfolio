@@ -242,7 +242,10 @@ export function initHero({ onSeeWorks, onStartProject } = {}) {
   // ---------- Título ----------
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const wordsHTML = (text) =>
-    `<span class="hero__line">${text.split(/\s+/).map((w) => `<span class="hero__w">${esc(w)}</span>`).join(' ')}</span>`;
+    text
+      .split('\n')
+      .map((line) => `<span class="hero__line">${line.trim().split(/\s+/).map((w) => `<span class="hero__w">${esc(w)}</span>`).join(' ')}</span>`)
+      .join('<br>');
 
   let titleEl = panel.querySelector('[data-title]');
   titleEl.classList.toggle('is-long', titleEl.textContent.trim().length > 40);
