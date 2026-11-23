@@ -341,7 +341,13 @@ export function initHero({ onSeeWorks, onStartProject } = {}) {
   };
 
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => userSelect(i, { dir: i > cur ? 1 : -1 }));
+    t.addEventListener('click', (e) => {
+      userSelect(i, { dir: i > cur ? 1 : -1 });
+      if (t.matches('[data-scroll-contato]')) {
+        e.preventDefault();
+        document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
   });
   tablist.addEventListener('keydown', (e) => {
     const map = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: tabs.length - 1 };
@@ -379,11 +385,11 @@ export function initHero({ onSeeWorks, onStartProject } = {}) {
 
   // ---------- Botões ----------
   const key = () => tabs[cur].dataset.key;
-  seeWorks.addEventListener('click', () => {
+  seeWorks?.addEventListener('click', () => {
     const k = key();
     onSeeWorks?.(k === 'contato' ? 'todos' : k);
   });
-  start.addEventListener('click', () => onStartProject?.(key()));
+  start?.addEventListener('click', () => onStartProject?.(key()));
 
   // ---------- Entrada ----------
   const root = document.documentElement;
@@ -428,8 +434,8 @@ export function initHero({ onSeeWorks, onStartProject } = {}) {
     animateWordsIn(titleEl, 380);
     reveal(hero.querySelector('[data-reveal="1"]'), 640);
     reveal(tablist, 780);
-    reveal(start, 900);
-    reveal(seeWorks, 1010);
+    if (start) reveal(start, 900);
+    if (seeWorks) reveal(seeWorks, 1010);
     moveInd(tabs[0], { instant: true });
     hero.querySelector('.hero__sky').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 2000, delay: 450, easing: 'ease-out', fill: 'backwards' });
     document.querySelector('[data-nav]').animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: 1000, easing: ease, fill: 'backwards' });
