@@ -269,20 +269,6 @@ html.modal-open { overflow: hidden; }
   transform-box: fill-box;
   transform-origin: center;
 }
-.shape__dot {
-  fill: var(--hole);
-  transform-box: fill-box;
-  transform-origin: center;
-}
-[data-hero][data-active="contato"] .shape__dot {
-  animation: dot-wave 1.3s var(--ease-out) infinite;
-}
-[data-hero][data-active="contato"] .shape__dot:nth-child(2) { animation-delay: 0.14s; }
-[data-hero][data-active="contato"] .shape__dot:nth-child(3) { animation-delay: 0.28s; }
-@keyframes dot-wave {
-  0%, 60%, 100% { transform: translateY(0) scale(1); }
-  30% { transform: translateY(-12px) scale(1.14); }
-}
 
 .hero__count {
   font-size: 0.875rem; font-weight: 500; color: var(--muted);
@@ -718,6 +704,5 @@ html:not(.js) .switch__ind { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.15s !important; }
   .hero__float { animation: none; }
-  [data-hero][data-active="contato"] .shape__dot { animation: none; }
   .js .reveal:not(.is-in) { opacity: 1; transform: none; filter: none; }
 }

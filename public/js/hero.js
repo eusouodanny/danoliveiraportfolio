@@ -9,7 +9,7 @@ const PATHS = {
   fotografia:
     'M50.0 150.0L111.8 150.0Q118.0 150.0 120.8 144.5L138.1 109.7Q142.0 102.0 150.7 102.0L221.3 102.0Q230.0 102.0 233.9 109.7L251.2 144.5Q254.0 150.0 260.2 150.0L321.0 150.0Q355.0 150.0 355.0 184.0L355.0 316.0Q355.0 350.0 321.0 350.0L50.0 350.0Q16.0 350.0 16.0 316.0L16.0 184.0Q16.0 150.0 50.0 150.0ZM298.0 172.0L324.0 172.0Q330.0 172.0 330.0 178.0L330.0 184.0Q330.0 190.0 324.0 190.0L298.0 190.0Q292.0 190.0 292.0 184.0L292.0 178.0Q292.0 172.0 298.0 172.0ZM93.0 252.0a92 92 0 1 0 184 0a92 92 0 1 0 -184 0ZM115.0 252.0a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM147.0 228.0a16 16 0 1 0 32 0a16 16 0 1 0 -32 0Z',
   contato:
-    'M192 26C288 26 350 96 350 184C350 280 278 368 158 368C122 368 92 372 72 366C60 362 66 346 76 326C84 310 78 296 62 280C36 254 22 220 22 184C22 96 96 26 192 26Z',
+    'M170.86 13.83C191.39 12.17 213.56 12.32 234.91 19.54C256.26 26.77 281.06 40.23 298.96 57.18C316.86 74.13 333.29 99.89 342.32 121.24C351.35 142.59 353.75 163.94 353.16 185.29C352.57 206.64 349.05 228.24 338.78 249.34C328.52 270.45 310.11 294.77 291.57 311.92C273.03 329.07 248.87 341.76 227.52 352.22C206.17 362.68 184.82 369.71 163.47 374.69C142.12 379.67 113.98 388.19 99.41 382.08C84.84 375.97 85.04 356.05 76.06 338.03C67.08 320.01 55.12 295.33 45.51 273.98C35.9 252.63 22.62 231.28 18.41 209.93C14.21 188.58 14.99 167.22 20.28 145.87C25.57 124.52 34.9 101.22 50.14 81.82C65.38 62.42 91.61 40.82 111.73 29.49C131.85 18.16 150.33 15.49 170.86 13.83Z',
 };
 
 const SUBPATH_COUNT = {
@@ -47,7 +47,6 @@ export function initHero({ onSeeWorks, onStartProject } = {}) {
   const clapGroup = hero.querySelector('[data-clap]');
   const clapBody = hero.querySelector('[data-clap-body]');
   const clapArm = hero.querySelector('[data-clap-arm]');
-  const dotsGroup = hero.querySelector('[data-dots]');
   const flashEl = hero.querySelector('[data-flash]');
   const stage = hero.querySelector('[data-stage]');
   const panel = hero.querySelector('[data-panel]');
@@ -96,11 +95,8 @@ export function initHero({ onSeeWorks, onStartProject } = {}) {
     clapGroup.style.display = 'none';
     clapBody.removeAttribute('d');
     clapArm.removeAttribute('d');
-    dotsGroup.hidden = true;
-    dotsGroup.style.display = 'none';
     pathEl.style.display = '';
     clapArm.getAnimations().forEach((a) => a.cancel());
-    dotsGroup.getAnimations().forEach((a) => a.cancel());
     flashEl.getAnimations().forEach((a) => a.cancel());
     svg.getAnimations().forEach((a) => a.cancel());
     flashEl.style.opacity = '0';
@@ -153,22 +149,23 @@ export function initHero({ onSeeWorks, onStartProject } = {}) {
     );
   };
 
-  const playBubbleDots = (gen) => {
-    if (gen !== morphGen) return;
-    dotsGroup.hidden = false;
-    dotsGroup.style.display = '';
-    if (!reducedMotion.matches) {
-      dotsGroup.animate(
-        [{ opacity: 0, transform: 'scale(0.6)' }, { opacity: 1, transform: 'scale(1)' }],
-        { duration: 260, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }
-      );
-    }
+  const playBubblePop = (gen) => {
+    if (gen !== morphGen || reducedMotion.matches) return;
+    svg.animate(
+      [
+        { transform: 'rotate(0deg) scale(1)' },
+        { transform: 'rotate(-4deg) scale(1.05)', offset: 0.35 },
+        { transform: 'rotate(2deg) scale(0.99)', offset: 0.7 },
+        { transform: 'rotate(0deg) scale(1)' },
+      ],
+      { duration: 360, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }
+    );
   };
 
   const triggerExtra = (key, gen) => {
     if (key === 'audiovisual') playClap(gen);
     else if (key === 'fotografia') playCameraFlash(gen);
-    else if (key === 'contato') playBubbleDots(gen);
+    else if (key === 'contato') playBubblePop(gen);
   };
 
   // ---------- Morphing da forma ----------
@@ -214,7 +211,6 @@ export function initHero({ onSeeWorks, onStartProject } = {}) {
     if (reducedMotion.matches) {
       jelSpring.jump([0, 1, 1]);
       pathEl.setAttribute('d', PATHS[key]);
-      if (key === 'contato') playBubbleDots(gen);
       shape.animate([{ opacity: 0.45 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
       return;
     }
