@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Daniel Oliveira — Design, Audiovisual e Fotografia | Entre Rios, BA</title>
+  <meta name="description" content="Portfólio de Daniel Oliveira: design gráfico, identidade visual, audiovisual e fotografia em Entre Rios, Bahia. Da ideia ao design, do roteiro ao rec." />
+  <meta name="author" content="Daniel Oliveira" />
+  <meta name="theme-color" content="#F2F2F4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://daniel-oliveira-portfolio.netlify.app/" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Daniel Oliveira" />
+  <meta property="og:title" content="Daniel Oliveira — Design, Audiovisual e Fotografia" />
+  <meta property="og:description" content="Da ideia ao design. Do roteiro ao rec. Sempre com o olhar atento. Portfólio de Daniel Oliveira, Entre Rios, BA." />
+  <meta property="og:url" content="https://daniel-oliveira-portfolio.netlify.app/" />
+  <meta property="og:image" content="https://daniel-oliveira-portfolio.netlify.app/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Forma preta circular sobre fundo claro com o nome Daniel Oliveira" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Daniel Oliveira — Design, Audiovisual e Fotografia" />
+  <meta name="twitter:description" content="Da ideia ao design. Do roteiro ao rec. Sempre com o olhar atento." />
+  <meta name="twitter:image" content="https://daniel-oliveira-portfolio.netlify.app/og.jpg" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/data/projects.json" as="fetch" type="application/json" crossorigin />
+
+  <script>
+    // Tema salvo + flag de JS antes da pintura (evita "flash").
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') d.dataset.theme = t; } catch (e) {}
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro');
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="module" src="/js/main.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Daniel Oliveira",
+    "jobTitle": "Designer, videomaker e fotógrafo",
+    "email": "mailto:ascom.dan@gmail.com",
+    "telephone": "+55 75 99884-5335",
+    "address": { "@type": "PostalAddress", "addressLocality": "Entre Rios", "addressRegion": "BA", "addressCountry": "BR" },
+    "url": "https://daniel-oliveira-portfolio.netlify.app/",
+    "sameAs": ["https://www.instagram.com/eusouodanny/"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="nav" data-nav>
+    <nav class="nav__bar glass" aria-label="Principal">
+      <a class="nav__brand" href="#inicio" aria-label="Daniel Oliveira — início">
+        <span class="nav__mark" aria-hidden="true"></span>
+        <span class="nav__name">Daniel Oliveira</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#trabalhos">Trabalhos</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <button class="nav__theme" type="button" data-theme-toggle aria-label="Ativar modo escuro" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6Z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio" aria-label="Apresentação" data-hero>
+      <div class="hero__sky" aria-hidden="true"></div>
+      <h1 class="sr-only">Daniel Oliveira — designer, videomaker e fotógrafo em Entre Rios, Bahia</h1>
+
+      <div class="hero__inner">
+        <div class="hero__stage" aria-hidden="true" data-stage>
+          <div class="hero__float">
+            <div class="shape" data-shape>
+              <span class="shape__hole" data-hole></span>
+            </div>
+          </div>
+        </div>
+
+        <p class="hero__count" data-reveal="1"><span class="hero__num" data-count>1</span> de 4</p>
+
+        <div class="hero__panel" id="hero-panel" role="tabpanel" aria-labelledby="tab-design" data-reveal="0" data-panel>
+          <p class="hero__title" data-title><span class="hero__line">Da ideia, ao design.</span></p>
+        </div>
+
+        <!-- Edite aqui os títulos de cada categoria (data-title) -->
+        <div class="switch glass" role="tablist" aria-label="Áreas de atuação" data-reveal="2" data-tabs>
+          <span class="switch__ind" aria-hidden="true" data-ind></span>
+          <button class="switch__opt" role="tab" id="tab-design" aria-selected="true" aria-controls="hero-panel" data-key="design" data-title="Da ideia, ao design.">Design</button>
+          <button class="switch__opt" role="tab" id="tab-audiovisual" aria-selected="false" aria-controls="hero-panel" tabindex="-1" data-key="audiovisual" data-title="Do roteiro ao rec no audiovisual.">Audiovisual</button>
+          <button class="switch__opt" role="tab" id="tab-fotografia" aria-selected="false" aria-controls="hero-panel" tabindex="-1" data-key="fotografia" data-title="Sempre com o olhar atento, para a melhor fotografia.">Fotografia</button>
+          <button class="switch__opt" role="tab" id="tab-contato" aria-selected="false" aria-controls="hero-panel" tabindex="-1" data-key="contato" data-title="Vamos seguir nessa juntos, entre em contato.">Contato</button>
+        </div>
+
+        <div class="hero__actions">
+          <a class="btn-primary" href="#contato" data-reveal="3" data-start>
+            <span>Iniciar projeto</span>
+            <span class="btn-primary__dot" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 6.8v10.4L17.6 12Z"/></svg>
+            </span>
+          </a>
+          <a class="link-u" href="#trabalhos" data-reveal="4" data-see-works>Ver trabalhos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRABALHOS ============ -->
+    <section class="section works" id="trabalhos" aria-labelledby="trabalhos-titulo">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">01 — Trabalhos</p>
+          <h2 class="section__title" id="trabalhos-titulo">Projetos selecionados</h2>
+          <p class="section__lead">Identidades, filmes e fotografias feitos com cuidado — da primeira conversa à entrega final.</p>
+        </header>
+
+        <div class="filters glass reveal" role="group" aria-label="Filtrar trabalhos por categoria" data-filters>
+          <span class="filters__ind" aria-hidden="true" data-find></span>
+          <button type="button" class="filters__opt" aria-pressed="true" data-filter="todos">Todos <sup data-n="todos"></sup></button>
+          <button type="button" class="filters__opt" aria-pressed="false" data-filter="design">Design <sup data-n="design"></sup></button>
+          <button type="button" class="filters__opt" aria-pressed="false" data-filter="audiovisual">Audiovisual <sup data-n="audiovisual"></sup></button>
+          <button type="button" class="filters__opt" aria-pressed="false" data-filter="fotografia">Fotografia <sup data-n="fotografia"></sup></button>
+        </div>
+
+        <p class="sr-only" aria-live="polite" data-works-status></p>
+        <ul class="grid" data-grid>
+          <!-- Os cards são gerados a partir de /data/projects.json -->
+        </ul>
+        <noscript><p class="section__lead">Ative o JavaScript para ver os projetos.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE ============ -->
+    <section class="section about" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="wrap about__grid">
+        <figure class="about__photo glass reveal">
+          <picture>
+            <source type="image/avif" srcset="/.netlify/images?url=/img/sobre-daniel.jpg&w=480&fm=avif 480w, /.netlify/images?url=/img/sobre-daniel.jpg&w=800&fm=avif 800w" sizes="(min-width: 900px) 40vw, 90vw" />
+            <img src="/.netlify/images?url=/img/sobre-daniel.jpg&w=800&fm=webp"
+                 srcset="/.netlify/images?url=/img/sobre-daniel.jpg&w=480&fm=webp 480w, /.netlify/images?url=/img/sobre-daniel.jpg&w=800&fm=webp 800w"
+                 sizes="(min-width: 900px) 40vw, 90vw" width="928" height="1152" loading="lazy" decoding="async"
+                 alt="Daniel Oliveira fotografando em estúdio claro (foto de exemplo — substitua pela sua)" />
+          </picture>
+          <figcaption>Entre Rios, BA — atendendo todo o Brasil</figcaption>
+        </figure>
+
+        <div class="about__text">
+          <header class="section__head reveal">
+            <p class="eyebrow">02 — Sobre</p>
+            <h2 class="section__title" id="sobre-titulo">Oi, eu sou o Daniel.</h2>
+          </header>
+          <!-- [TEXTO CURTO] — troque pela sua mini bio -->
+          <p class="about__bio reveal">Sou designer, videomaker e fotógrafo baseado em Entre Rios, no Litoral Norte da Bahia. Trabalho com marcas, artistas e instituições que querem comunicar com clareza e personalidade — unindo estratégia visual, narrativa audiovisual e um olhar fotográfico atento aos detalhes.</p>
+
+          <div class="services reveal">
+            <h3 class="label">Serviços</h3>
+            <ul class="services__list">
+              <li><strong>Design</strong><span>Identidade visual, direção de arte, peças gráficas, social media e embalagens.</span></li>
+              <li><strong>Audiovisual</strong><span>Roteiro, captação, edição, motion design e color grading.</span></li>
+              <li><strong>Fotografia</strong><span>Retrato, produto, eventos, arquitetura e ensaios autorais.</span></li>
+            </ul>
+          </div>
+
+          <div class="tools reveal">
+            <h3 class="label">Ferramentas</h3>
+            <ul class="chips">
+              <li class="chip glass">Photoshop</li>
+              <li class="chip glass">Illustrator</li>
+              <li class="chip glass">Figma</li>
+              <li class="chip glass">Premiere</li>
+              <li class="chip glass">After Effects</li>
+              <li class="chip glass">DaVinci Resolve</li>
+              <li class="chip glass">Lightroom</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="section contact" id="contato" aria-labelledby="contato-titulo">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">03 — Contato</p>
+          <h2 class="section__title" id="contato-titulo">Vamos tirar sua ideia do papel?</h2>
+          <p class="section__lead">Conte um pouco sobre o projeto. Respondo em até dois dias úteis.</p>
+        </header>
+
+        <div class="contact__grid">
+          <div class="form-card glass reveal">
+            <form name="contato" method="POST" action="/obrigado" data-netlify="true" netlify-honeypot="bot-field" novalidate data-form>
+              <input type="hidden" name="form-name" value="contato" />
+              <p class="hp" aria-hidden="true"><label>Não preencha: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+              <div class="field">
+                <label for="f-nome">Nome</label>
+                <input id="f-nome" name="nome" type="text" autocomplete="name" required minlength="2" placeholder="Seu nome" aria-describedby="e-nome" />
+                <p class="field__err" id="e-nome" data-err></p>
+              </div>
+              <div class="field">
+                <label for="f-email">E-mail</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="voce@email.com" aria-describedby="e-email" />
+                <p class="field__err" id="e-email" data-err></p>
+              </div>
+              <div class="field">
+                <label for="f-tipo">Tipo de projeto</label>
+                <div class="select">
+                  <select id="f-tipo" name="tipo" required aria-describedby="e-tipo">
+                    <option value="" disabled selected>Selecione</option>
+                    <option value="Design">Design</option>
+                    <option value="Audiovisual">Audiovisual</option>
+                    <option value="Fotografia">Fotografia</option>
+                    <option value="Outro">Outro / mais de um</option>
+                  </select>
+                </div>
+                <p class="field__err" id="e-tipo" data-err></p>
+              </div>
+              <div class="field">
+                <label for="f-msg">Mensagem</label>
+                <textarea id="f-msg" name="mensagem" rows="5" required minlength="10" placeholder="Conte sobre o projeto, prazos e objetivos." aria-describedby="e-msg"></textarea>
+                <p class="field__err" id="e-msg" data-err></p>
+              </div>
+
+              <button class="btn-primary btn-primary--full" type="submit" data-submit>
+                <span data-submit-label>Enviar mensagem</span>
+                <span class="btn-primary__dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.8v10.4L17.6 12Z"/></svg></span>
+              </button>
+              <p class="form-msg" role="status" aria-live="polite" data-form-msg></p>
+            </form>
+
+            <div class="form-success" hidden tabindex="-1" data-success>
+              <span class="form-success__mark" aria-hidden="true"></span>
+              <h3>Mensagem enviada!</h3>
+              <p>Obrigado pelo contato. Em breve eu respondo no seu e-mail.</p>
+              <button type="button" class="btn-ghost glass" data-again>Enviar outra mensagem</button>
+            </div>
+          </div>
+
+          <!-- Troque os links das redes abaixo pelos seus perfis -->
+          <ul class="channels reveal">
+            <li><a class="channel glass" href="mailto:ascom.dan@gmail.com"><span class="channel__k">E-mail</span><span class="channel__v">ascom.dan@gmail.com</span><span class="channel__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="channel glass" href="https://wa.me/5575998845335" target="_blank" rel="noopener"><span class="channel__k">WhatsApp</span><span class="channel__v">(75) 99884-5335</span><span class="channel__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="channel glass" href="https://www.instagram.com/eusouodanny/" target="_blank" rel="noopener"><span class="channel__k">Instagram</span><span class="channel__v">@eusouodanny</span><span class="channel__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="channel glass" href="https://www.behance.net/" target="_blank" rel="noopener"><span class="channel__k">Behance</span><span class="channel__v">Portfólio no Behance</span><span class="channel__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="channel glass" href="https://www.linkedin.com/" target="_blank" rel="noopener"><span class="channel__k">LinkedIn</span><span class="channel__v">Perfil profissional</span><span class="channel__arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="channel glass" href="https://vimeo.com/" target="_blank" rel="noopener"><span class="channel__k">Vimeo / YouTube</span><span class="channel__v">Reel e filmes</span><span class="channel__arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="footer">
+    <div class="wrap footer__in">
+      <p>© <span data-year>2026</span> Daniel Oliveira. Entre Rios, BA.</p>
+      <a class="link-u" href="#inicio">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL DO PROJETO ============ -->
+  <dialog class="modal" aria-labelledby="modal-title" data-modal>
+    <div class="modal__bar glass">
+      <button type="button" class="icon-btn" data-prev aria-label="Projeto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+      <p class="modal__pos" data-pos></p>
+      <button type="button" class="icon-btn" data-next aria-label="Próximo projeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+      <button type="button" class="icon-btn icon-btn--close" data-close aria-label="Fechar projeto (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    </div>
+    <article class="modal__body" data-modal-body></article>
+  </dialog>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <dialog class="lightbox" aria-label="Visualização em tela cheia" data-lightbox>
+    <figure class="lightbox__fig" data-lb-fig></figure>
+    <p class="lightbox__count" data-lb-count></p>
+    <button type="button" class="icon-btn icon-btn--lb lightbox__prev" data-lb-prev aria-label="Imagem anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+    <button type="button" class="icon-btn icon-btn--lb lightbox__next" data-lb-next aria-label="Próxima imagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+    <button type="button" class="icon-btn icon-btn--lb lightbox__close" data-lb-close aria-label="Fechar (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+  </dialog>
+</body>
+</html>

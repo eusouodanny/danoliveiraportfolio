@@ -1,0 +1,192 @@
+{
+  "_instrucoes": "Edite este arquivo para adicionar, remover ou alterar trabalhos. Cada item em 'projects' vira um card. category: design | audiovisual | fotografia. ratio: proporção da imagem (largura/altura). video.provider: youtube | vimeo. Itens com _exemplo: true são conteúdo fictício para você substituir.",
+  "projects": [
+    {
+      "_exemplo": true,
+      "id": "mare-identidade-visual",
+      "title": "Maré — Identidade Visual",
+      "category": "design",
+      "year": 2025,
+      "client": "Maré Studio (cliente fictício)",
+      "role": "Direção de arte e identidade visual",
+      "tools": ["Illustrator", "Photoshop", "Figma"],
+      "summary": "Um símbolo circular que nasce do movimento das marés.",
+      "description": "Sistema de identidade para um estúdio de bem-estar no litoral baiano. O símbolo — um anel de traço espesso — representa o ciclo das marés e se desdobra em padrões, papelaria e sinalização. Paleta enxuta em preto, branco e azul-céu, com tipografia grotesca de alto contraste.",
+      "featured": true,
+      "cover": { "src": "/img/design-identidade.jpg", "alt": "Papelaria da marca Maré com símbolo circular preto e envelope azul-claro sobre papel cinza", "ratio": "928/1152" },
+      "gallery": [
+        { "src": "/img/design-identidade.jpg", "alt": "Conjunto de papelaria da identidade Maré", "ratio": "928/1152" },
+        { "src": "/img/design-identidade-2.jpg", "alt": "Cartão de visita preto com símbolo circular em relevo", "ratio": "1200/896" }
+      ]
+    },
+    {
+      "_exemplo": true,
+      "id": "serie-ruido-cartazes",
+      "title": "Série Ruído — Cartazes",
+      "category": "design",
+      "year": 2024,
+      "client": "Festival Ruído (cliente fictício)",
+      "role": "Design gráfico e tipografia experimental",
+      "tools": ["Illustrator", "Photoshop"],
+      "summary": "Três cartazes, um alfabeto criado do zero.",
+      "description": "Série de cartazes para um festival de música independente. Criamos um alfabeto modular a partir de formas geométricas e aplicamos gradientes suaves para traduzir a ideia de som em movimento.",
+      "cover": { "src": "/img/design-cartazes.jpg", "alt": "Três cartazes tipográficos azuis e pretos fixados em parede de concreto", "ratio": "928/1152" },
+      "gallery": [
+        { "src": "/img/design-cartazes.jpg", "alt": "Série de três cartazes tipográficos", "ratio": "928/1152" }
+      ]
+    },
+    {
+      "_exemplo": true,
+      "id": "cafe-do-litoral-embalagens",
+      "title": "Café do Litoral — Embalagens",
+      "category": "design",
+      "year": 2024,
+      "client": "Café do Litoral (cliente fictício)",
+      "role": "Design de embalagem",
+      "tools": ["Illustrator", "Photoshop"],
+      "summary": "Grafismos geométricos para cafés especiais da Bahia.",
+      "description": "Linha de embalagens para cafés especiais produzidos na Bahia. Cada blend recebeu um grafismo geométrico próprio, inspirado em azulejos e tecidos regionais, sobre materiais kraft e preto fosco.",
+      "cover": { "src": "/img/design-embalagem.jpg", "alt": "Embalagens de café kraft e preta com grafismos geométricos e grãos de café", "ratio": "1/1" },
+      "gallery": [
+        { "src": "/img/design-embalagem.jpg", "alt": "Linha de embalagens Café do Litoral", "ratio": "1/1" }
+      ]
+    },
+    {
+      "_exemplo": true,
+      "id": "atlas-interface",
+      "title": "Atlas — Interface e Sistema Visual",
+      "category": "design",
+      "year": 2025,
+      "client": "Atlas (cliente fictício)",
+      "role": "UI design e direção visual",
+      "tools": ["Figma", "Illustrator", "After Effects"],
+      "summary": "Uma interface feita de formas e respiro.",
+      "description": "Sistema visual e interface para um aplicativo de agenda criativa. Formas pretas sólidas, gradientes azul-céu e muito espaço em branco criam uma experiência calma, com microinterações animadas no After Effects.",
+      "cover": { "src": "/img/design-app.jpg", "alt": "Notebook e celular exibindo interface minimalista com formas pretas e gradientes azuis", "ratio": "1376/768" },
+      "gallery": [
+        { "src": "/img/design-app.jpg", "alt": "Interface do aplicativo Atlas em notebook e celular", "ratio": "1376/768" }
+      ]
+    },
+    {
+      "_exemplo": true,
+      "id": "esperanca-documentario",
+      "title": "Esperança — Documentário",
+      "category": "audiovisual",
+      "year": 2025,
+      "client": "Projeto autoral (exemplo)",
+      "role": "Direção, fotografia e montagem",
+      "tools": ["Premiere", "DaVinci Resolve", "After Effects"],
+      "summary": "Um curta sobre quem vive do mar no Litoral Norte.",
+      "description": "Curta documental que acompanha um pescador da costa de Entre Rios ao longo de um dia. Filmado com luz natural, do amanhecer ao pôr do sol, com montagem contemplativa e cor finalizada no DaVinci Resolve.",
+      "featured": true,
+      "video": { "provider": "youtube", "id": "aqz-KE-bpKQ" },
+      "cover": { "src": "/img/av-documentario.jpg", "alt": "Pescador consertando redes na praia ao entardecer, com coqueiros ao fundo", "ratio": "1376/768" },
+      "gallery": [
+        { "src": "/img/av-documentario.jpg", "alt": "Frame do documentário Esperança", "ratio": "1376/768" },
+        { "src": "/img/av-bastidores.jpg", "alt": "Bastidores das filmagens com câmera de cinema no tripé", "ratio": "1264/848" }
+      ]
+    },
+    {
+      "_exemplo": true,
+      "id": "azul-noturno-videoclipe",
+      "title": "Azul Noturno — Videoclipe",
+      "category": "audiovisual",
+      "year": 2024,
+      "client": "Artista independente (exemplo)",
+      "role": "Direção e color grading",
+      "tools": ["Premiere", "DaVinci Resolve"],
+      "summary": "Luz, fumaça e silêncio entre as notas.",
+      "description": "Videoclipe gravado em uma única noite, com luz contínua em azul e magenta e muita fumaça. A proposta foi construir uma atmosfera intimista, quase em silhueta, deixando a voz no centro.",
+      "video": { "provider": "vimeo", "id": "76979871" },
+      "cover": { "src": "/img/av-clipe.jpg", "alt": "Cantora em silhueta sob luz azul e magenta com fumaça no palco", "ratio": "1376/768" },
+      "gallery": [
+        { "src": "/img/av-clipe.jpg", "alt": "Frame do videoclipe Azul Noturno", "ratio": "1376/768" }
+      ]
+    },
+    {
+      "_exemplo": true,
+      "id": "maos-de-barro-institucional",
+      "title": "Mãos de Barro — Filme Institucional",
+      "category": "audiovisual",
+      "year": 2023,
+      "client": "Ateliê de cerâmica (cliente fictício)",
+      "role": "Roteiro, captação e edição",
+      "tools": ["Premiere", "After Effects", "Lightroom"],
+      "summary": "Do roteiro ao rec: a história de um ateliê.",
+      "description": "Filme institucional para um ateliê de cerâmica artesanal. Do roteiro à finalização, o filme mostra o processo de criação peça a peça, com planos detalhe, som ambiente e trilha original.",
+      "video": { "provider": "youtube", "id": "aqz-KE-bpKQ" },
+      "cover": { "src": "/img/av-institucional.jpg", "alt": "Mãos de artesão moldando argila no torno em ateliê iluminado", "ratio": "1376/768" },
+      "gallery": [
+        { "src": "/img/av-institucional.jpg", "alt": "Frame do filme Mãos de Barro", "ratio": "1376/768" },
+        { "src": "/img/av-bastidores.jpg", "alt": "Equipe preparando a câmera no set", "ratio": "1264/848" }
+      ]
+    },
+    {
+      "_exemplo": true,
+      "id": "retratos-do-litoral-norte",
+      "title": "Retratos do Litoral Norte",
+      "category": "fotografia",
+      "year": 2025,
+      "client": "Ensaio autoral (exemplo)",
+      "role": "Fotografia e edição",
+      "tools": ["Lightroom", "Photoshop"],
+      "summary": "Rostos, histórias e a luz da Bahia.",
+      "description": "Série de retratos de moradores do Litoral Norte da Bahia, feitos com luz natural e conversas longas. Cada retrato acompanha uma história contada pela própria pessoa.",
+      "featured": true,
+      "cover": { "src": "/img/foto-retrato-2.jpg", "alt": "Retrato de senhor sorridente com chapéu de palha segurando uma xícara", "ratio": "928/1152" },
+      "gallery": [
+        { "src": "/img/foto-retrato-2.jpg", "alt": "Retrato de senhor com chapéu de palha", "ratio": "928/1152" },
+        { "src": "/img/foto-retrato.jpg", "alt": "Retrato em preto e branco de mulher de cabelos cacheados", "ratio": "928/1152" }
+      ]
+    },
+    {
+      "_exemplo": true,
+      "id": "linha-dagua",
+      "title": "Linha d'Água",
+      "category": "fotografia",
+      "year": 2024,
+      "client": "Ensaio autoral (exemplo)",
+      "role": "Fotografia de paisagem e drone",
+      "tools": ["Lightroom", "Photoshop"],
+      "summary": "O encontro entre o mar e a areia, visto de perto e do alto.",
+      "description": "Ensaio de paisagem pelas praias de Entre Rios e arredores, alternando horizontes amplos ao amanhecer com fotografias aéreas que transformam ondas em desenho.",
+      "cover": { "src": "/img/foto-litoral.jpg", "alt": "Praia deserta ao amanhecer com céu em tons pastel", "ratio": "1264/848" },
+      "gallery": [
+        { "src": "/img/foto-litoral.jpg", "alt": "Praia ao amanhecer no Litoral Norte da Bahia", "ratio": "1264/848" },
+        { "src": "/img/foto-litoral-2.jpg", "alt": "Vista aérea de ondas turquesa encontrando a areia branca", "ratio": "928/1152" }
+      ]
+    },
+    {
+      "_exemplo": true,
+      "id": "formas-brancas-arquitetura",
+      "title": "Formas Brancas",
+      "category": "fotografia",
+      "year": 2023,
+      "client": "Ensaio autoral (exemplo)",
+      "role": "Fotografia de arquitetura",
+      "tools": ["Lightroom"],
+      "summary": "Curvas de concreto contra o céu.",
+      "description": "Estudo de arquitetura moderna explorando curvas, sombras duras e o azul do céu. Fotografias pensadas como composições gráficas, quase abstratas.",
+      "cover": { "src": "/img/foto-arquitetura.jpg", "alt": "Fachada branca curva de prédio modernista contra céu azul-claro", "ratio": "928/1152" },
+      "gallery": [
+        { "src": "/img/foto-arquitetura.jpg", "alt": "Curvas de concreto de prédio modernista", "ratio": "928/1152" }
+      ]
+    },
+    {
+      "_exemplo": true,
+      "id": "still-ceramica",
+      "title": "Still — Cerâmica & Vidro",
+      "category": "fotografia",
+      "year": 2024,
+      "client": "Marca de decoração (cliente fictício)",
+      "role": "Fotografia de produto",
+      "tools": ["Lightroom", "Photoshop"],
+      "summary": "Luz dura, sombra limpa, objeto em primeiro plano.",
+      "description": "Fotografia de produto para catálogo de uma marca de decoração. Luz do sol direta e fundos neutros para valorizar a textura da cerâmica e a transparência do vidro.",
+      "cover": { "src": "/img/foto-produto.jpg", "alt": "Vaso de cerâmica e garrafa de vidro sobre pedestal cinza com sombras de sol", "ratio": "1/1" },
+      "gallery": [
+        { "src": "/img/foto-produto.jpg", "alt": "Still de vaso de cerâmica e garrafa de vidro", "ratio": "1/1" }
+      ]
+    }
+  ]
+}
