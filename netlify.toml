@@ -1,4 +1,5 @@
 [build]
+  command = "node scripts/build-data.mjs"
   publish = "public"
 
 [[headers]]

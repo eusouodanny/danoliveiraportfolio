@@ -1,0 +1,27 @@
+{
+  "title": "Café do Litoral — Embalagens",
+  "category": "design",
+  "year": 2024,
+  "client": "Café do Litoral (cliente fictício)",
+  "role": "Design de embalagem",
+  "cover": "/img/design-embalagem.jpg",
+  "coverAlt": "Embalagens de café kraft e preta com grafismos geométricos e grãos de café",
+  "coverRatio": "1/1",
+  "summary": "Grafismos geométricos para cafés especiais da Bahia.",
+  "description": "Linha de embalagens para cafés especiais produzidos na Bahia. Cada blend recebeu um grafismo geométrico próprio, inspirado em azulejos e tecidos regionais, sobre materiais kraft e preto fosco.",
+  "tools": [
+    "Illustrator",
+    "Photoshop"
+  ],
+  "gallery": [
+    {
+      "src": "/img/design-embalagem.jpg",
+      "caption": "Linha de embalagens Café do Litoral",
+      "ratio": "1/1"
+    }
+  ],
+  "videos": [],
+  "featured": false,
+  "order": 3,
+  "published": true
+}

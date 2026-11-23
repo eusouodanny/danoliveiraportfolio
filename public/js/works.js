@@ -9,17 +9,107 @@ const ratioOf = (r = '4/5') => {
   return a && b ? [a, b] : [4, 5];
 };
 
-// Imagens otimizadas pela Netlify Image CDN (WebP/AVIF + srcset)
-const cdn = (src, w, fm, q = 72) => `/.netlify/images?url=${encodeURIComponent(src)}&w=${w}&fm=${fm}&q=${q}`;
+// Extrai provedor e ID de qualquer link do YouTube ou Vimeo
+export function parseVideoUrl(raw = '') {
+  const url = String(raw).trim();
+  if (!url) return null;
+  const yt = url.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  if (yt) return { provider: 'youtube', id: yt[1], url };
+  const vm = url.match(/(?:player\.)?vimeo\.com\/(?:video\/|channels\/[^/]+\/)?(\d{6,12})/);
+  if (vm) return { provider: 'vimeo', id: vm[1], url };
+  return { error: `Link de vídeo inválido: "${url}". Use um link do YouTube ou Vimeo.`, url };
+}
+
+function videoThumb(v) {
+  if (!v || v.error) return null;
+  return v.provider === 'vimeo'
+    ? `https://vumbnail.com/${encodeURIComponent(v.id)}.jpg`
+    : `https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg`;
+}
+
+// Normaliza projeto (aceita formato legado e formato do Decap CMS)
+function normalizeProject(raw) {
+  const rawVideos = Array.isArray(raw.videos) && raw.videos.length
+    ? raw.videos
+    : raw.video?.id
+      ? [{ url: raw.video.provider === 'vimeo' ? `https://vimeo.com/${raw.video.id}` : `https://www.youtube.com/watch?v=${raw.video.id}`, caption: '' }]
+      : [];
+
+  const videos = rawVideos
+    .map((item) => {
+      const parsed = parseVideoUrl(typeof item === 'string' ? item : item?.url);
+      if (!parsed) return null;
+      return { ...parsed, caption: item?.caption || '' };
+    })
+    .filter(Boolean);
+
+  const firstValidVideo = videos.find((v) => !v.error) || null;
+  const coverSrc = typeof raw.cover === 'string' ? raw.cover : raw.cover?.src || '';
+  const coverAlt = raw.coverAlt || (typeof raw.cover === 'object' ? raw.cover?.alt : '') || raw.title || '';
+  const coverRatio = raw.coverRatio || (typeof raw.cover === 'object' ? raw.cover?.ratio : '') || (firstValidVideo ? '16/9' : '4/5');
+  const fallbackThumb = !coverSrc && firstValidVideo ? videoThumb(firstValidVideo) : '';
+
+  const cover = {
+    src: coverSrc || fallbackThumb || '/img/design-identidade.jpg',
+    alt: coverAlt,
+    ratio: coverRatio,
+  };
+
+  const gallery = (raw.gallery || [])
+    .map((g) => (typeof g === 'string'
+      ? { src: g, alt: raw.title || '', caption: '', ratio: '4/5' }
+      : { src: g.src, alt: g.caption || g.alt || raw.title || '', caption: g.caption || '', ratio: g.ratio || '4/5' }))
+    .filter((g) => g.src);
+
+  return {
+    ...raw,
+    cover,
+    gallery,
+    videos,
+    video: firstValidVideo,
+  };
+}
+
+// Markdown simples e seguro para a descrição completa
+function renderMarkdown(md = '') {
+  const safe = esc(String(md).trim());
+  if (!safe) return '';
+  const inline = (t) => t
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a class="link-u" href="$2" target="_blank" rel="noopener">$1</a>');
+
+  return safe
+    .split(/\n{2,}/)
+    .map((block) => {
+      const lines = block.split('\n');
+      if (lines.every((l) => /^[-*]\s+/.test(l))) {
+        return `<ul>${lines.map((l) => `<li>${inline(l.replace(/^[-*]\s+/, ''))}</li>`).join('')}</ul>`;
+      }
+      return `<p>${inline(lines.join('<br>'))}</p>`;
+    })
+    .join('');
+}
+
+// Imagens otimizadas pela Netlify Image CDN (WebP/AVIF + srcset) para arquivos locais
+const isRemote = (src = '') => /^https?:\/\//i.test(src);
+const cdn = (src, w, fm, q = 72) => (isRemote(src) ? src : `/.netlify/images?url=${encodeURIComponent(src)}&w=${w}&fm=${fm}&q=${q}`);
+
 function picture(img, { widths = [480, 800, 1200], sizes = '100vw', eager = false, cls = '' } = {}) {
   const [rw, rh] = ratioOf(img.ratio);
   const k = 1000 / Math.max(rw, rh);
+  const wAttr = Math.round(rw * k);
+  const hAttr = Math.round(rh * k);
+  const attrs = `width="${wAttr}" height="${hAttr}" alt="${esc(img.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"`;
+
+  if (isRemote(img.src)) {
+    return `<picture><img class="${cls}" src="${esc(img.src)}" ${attrs}></picture>`;
+  }
+
   const set = (fm) => widths.map((w) => `${cdn(img.src, w, fm)} ${w}w`).join(', ');
   return `<picture>
     <source type="image/avif" srcset="${set('avif')}" sizes="${sizes}">
-    <img class="${cls}" src="${cdn(img.src, widths[1] || widths[0], 'webp')}" srcset="${set('webp')}" sizes="${sizes}"
-      width="${Math.round(rw * k)}" height="${Math.round(rh * k)}" alt="${esc(img.alt)}"
-      ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+    <img class="${cls}" src="${cdn(img.src, widths[1] || widths[0], 'webp')}" srcset="${set('webp')}" sizes="${sizes}" ${attrs}>
   </picture>`;
 }
 
@@ -53,7 +143,19 @@ export async function initWorks() {
   let projects = [];
   try {
     const res = await fetch('/data/projects.json');
-    projects = (await res.json()).projects || [];
+    const raw = (await res.json()).projects || [];
+    projects = raw
+      .filter((p) => p.published !== false)
+      .sort((a, b) => {
+        const fa = a.featured ? 1 : 0;
+        const fb = b.featured ? 1 : 0;
+        if (fb !== fa) return fb - fa;
+        const oa = Number.isFinite(a.order) ? a.order : 100;
+        const ob = Number.isFinite(b.order) ? b.order : 100;
+        if (oa !== ob) return oa - ob;
+        return (b.year || 0) - (a.year || 0);
+      })
+      .map(normalizeProject);
   } catch (e) {
     grid.innerHTML = '<li class="section__lead">Não foi possível carregar os projetos.</li>';
     return {};
@@ -151,13 +253,21 @@ export async function initWorks() {
     return `<dl class="p-facts glass">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
   };
 
-  const videoHTML = (p) => `
-    <div class="video" data-video="${esc(p.video.provider)}:${esc(p.video.id)}">
-      <button type="button" class="video__poster" data-play aria-label="Reproduzir vídeo: ${esc(p.title)}">
-        ${picture(p.cover, { sizes: '(min-width:900px) 1100px, 100vw', widths: [800, 1200, 1600], eager: true })}
-        <span class="video__play"><span>${ICON_PLAY}</span><span>Assistir vídeo</span></span>
-      </button>
-    </div>`;
+  const videoBlockHTML = (v, p, posterImg) => {
+    if (v.error) {
+      return `<p class="p-video-err" role="alert">${esc(v.error)}</p>`;
+    }
+    const img = posterImg || { src: videoThumb(v), alt: v.caption || p.title, ratio: '16/9' };
+    return `<figure class="p-video-item">
+      <div class="video" data-video="${esc(v.provider)}:${esc(v.id)}">
+        <button type="button" class="video__poster" data-play aria-label="Reproduzir vídeo: ${esc(v.caption || p.title)}">
+          ${picture(img, { sizes: '(min-width:900px) 1100px, 100vw', widths: [800, 1200, 1600], eager: true })}
+          <span class="video__play"><span>${ICON_PLAY}</span><span>Assistir vídeo</span></span>
+        </button>
+      </div>
+      ${v.caption ? `<figcaption class="p-video-cap">${esc(v.caption)}</figcaption>` : ''}
+    </figure>`;
+  };
 
   const projectHTML = (p) => {
     const photo = p.category === 'fotografia';
@@ -167,12 +277,18 @@ export async function initWorks() {
         <h2 class="p-title" id="modal-title">${esc(p.title)}</h2>
         ${p.summary ? `<p class="p-summary">${esc(p.summary)}</p>` : ''}
       </header>`;
-    const hero = p.video
-      ? videoHTML(p)
+
+    const firstVideo = p.videos[0];
+    const extraVideos = p.videos.slice(1);
+    const hero = firstVideo
+      ? videoBlockHTML(firstVideo, p, !firstVideo.error ? p.cover : null)
       : `<button type="button" class="p-hero p-hero--btn" data-lb="0" aria-label="Ampliar imagem: ${esc(p.cover.alt)}">
           ${picture(p.cover, { sizes: '(min-width:900px) 1100px, 100vw', widths: [800, 1200, 1600], eager: true })}
         </button>`;
-    const info = `<div class="p-grid"><div class="p-desc"><p>${esc(p.description || '')}</p></div>${factsHTML(p)}</div>`;
+    const moreVideos = extraVideos.length
+      ? `<div class="p-videos">${extraVideos.map((v) => videoBlockHTML(v, p, null)).join('')}</div>`
+      : '';
+    const info = `<div class="p-grid"><div class="p-desc">${renderMarkdown(p.description)}</div>${factsHTML(p)}</div>`;
     const gal = gallery.length > 1 || (p.video && gallery.length)
       ? `<section aria-label="Galeria">
           <h3 class="p-gallery-title"><span>Galeria</span>${photo ? '<button type="button" class="btn-ghost glass" data-lb="0">Ver em tela cheia</button>' : ''}</h3>
@@ -187,7 +303,7 @@ export async function initWorks() {
           <button type="button" class="glass" data-go="-1"><small>← Anterior</small><strong>${esc(prev.title)}</strong></button>
           <button type="button" class="glass" data-go="1"><small>Próximo →</small><strong>${esc(next.title)}</strong></button>
         </nav>` : '';
-    return head + hero + info + gal + nav;
+    return head + hero + moreVideos + info + gal + nav;
   };
 
   const show = (i, { swap = false } = {}) => {
@@ -300,9 +416,10 @@ function initLightbox() {
   const show = (k, dir = 0) => {
     i = (k + imgs.length) % imgs.length;
     const g = imgs[i];
-    const set = [800, 1200, 1800].map((w) => `${cdn(g.src, w, 'webp', 80)} ${w}w`).join(', ');
-    fig.innerHTML = `<img src="${cdn(g.src, 1800, 'webp', 80)}" srcset="${set}" sizes="100vw" alt="${esc(g.alt)}" class="${dir > 0 ? 'is-in-r' : dir < 0 ? 'is-in-l' : ''}" decoding="async">`;
-    countEl.textContent = imgs.length > 1 ? `${i + 1} / ${imgs.length}` : '';
+    const set = isRemote(g.src) ? '' : [800, 1200, 1800].map((w) => `${cdn(g.src, w, 'webp', 80)} ${w}w`).join(', ');
+    fig.innerHTML = `<img src="${cdn(g.src, 1800, 'webp', 80)}" ${set ? `srcset="${set}" sizes="100vw"` : ''} alt="${esc(g.alt)}" class="${dir > 0 ? 'is-in-r' : dir < 0 ? 'is-in-l' : ''}" decoding="async">`;
+    const cap = g.caption ? ` — ${g.caption}` : '';
+    countEl.textContent = imgs.length > 1 ? `${i + 1} / ${imgs.length}${cap}` : g.caption || '';
     const multi = imgs.length > 1;
     lb.querySelector('[data-lb-prev]').hidden = !multi;
     lb.querySelector('[data-lb-next]').hidden = !multi;

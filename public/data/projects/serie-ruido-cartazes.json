@@ -1,0 +1,27 @@
+{
+  "title": "Série Ruído — Cartazes",
+  "category": "design",
+  "year": 2024,
+  "client": "Festival Ruído (cliente fictício)",
+  "role": "Design gráfico e tipografia experimental",
+  "cover": "/img/design-cartazes.jpg",
+  "coverAlt": "Três cartazes tipográficos azuis e pretos fixados em parede de concreto",
+  "coverRatio": "928/1152",
+  "summary": "Três cartazes, um alfabeto criado do zero.",
+  "description": "Série de cartazes para um festival de música independente. Criamos um alfabeto modular a partir de formas geométricas e aplicamos gradientes suaves para traduzir a ideia de som em movimento.",
+  "tools": [
+    "Illustrator",
+    "Photoshop"
+  ],
+  "gallery": [
+    {
+      "src": "/img/design-cartazes.jpg",
+      "caption": "Série de três cartazes tipográficos",
+      "ratio": "928/1152"
+    }
+  ],
+  "videos": [],
+  "featured": false,
+  "order": 2,
+  "published": true
+}

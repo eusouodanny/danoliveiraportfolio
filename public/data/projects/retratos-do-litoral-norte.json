@@ -1,0 +1,32 @@
+{
+  "title": "Retratos do Litoral Norte",
+  "category": "fotografia",
+  "year": 2025,
+  "client": "Ensaio autoral (exemplo)",
+  "role": "Fotografia e edição",
+  "cover": "/img/foto-retrato-2.jpg",
+  "coverAlt": "Retrato de senhor sorridente com chapéu de palha segurando uma xícara",
+  "coverRatio": "928/1152",
+  "summary": "Rostos, histórias e a luz da Bahia.",
+  "description": "Série de retratos de moradores do Litoral Norte da Bahia, feitos com luz natural e conversas longas. Cada retrato acompanha uma história contada pela própria pessoa.",
+  "tools": [
+    "Lightroom",
+    "Photoshop"
+  ],
+  "gallery": [
+    {
+      "src": "/img/foto-retrato-2.jpg",
+      "caption": "Retrato de senhor com chapéu de palha",
+      "ratio": "928/1152"
+    },
+    {
+      "src": "/img/foto-retrato.jpg",
+      "caption": "Retrato em preto e branco de mulher de cabelos cacheados",
+      "ratio": "928/1152"
+    }
+  ],
+  "videos": [],
+  "featured": true,
+  "order": 8,
+  "published": true
+}

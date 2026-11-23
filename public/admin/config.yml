@@ -1,0 +1,106 @@
+locale: pt
+
+backend:
+  name: github
+  repo: eusouodanny/danoliveiraportfolio
+  branch: main
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "projetos"
+    label: "Projetos"
+    label_singular: "Projeto"
+    folder: "public/data/projects"
+    create: true
+    extension: "json"
+    format: "json"
+    slug: "{{slug}}"
+    identifier_field: "title"
+    summary: "{{title}} — {{category}} ({{year}})"
+    sortable_fields: ["order", "year", "title"]
+    fields:
+      - { label: "Título", name: "title", widget: "string", required: true }
+      - label: "Categoria"
+        name: "category"
+        widget: "select"
+        options:
+          - { label: "Design", value: "design" }
+          - { label: "Audiovisual", value: "audiovisual" }
+          - { label: "Fotografia", value: "fotografia" }
+        required: true
+      - { label: "Ano", name: "year", widget: "number", value_type: "int", min: 2000, max: 2100, default: 2026 }
+      - { label: "Cliente", name: "client", widget: "string", required: false }
+      - { label: "Papel / Função", name: "role", widget: "string", required: false }
+      - label: "Imagem de capa"
+        name: "cover"
+        widget: "image"
+        required: false
+        hint: "Opcional se você adicionar um vídeo do YouTube/Vimeo (a miniatura será usada automaticamente)."
+      - { label: "Texto alternativo da capa (acessibilidade)", name: "coverAlt", widget: "string", required: false }
+      - { label: "Proporção da capa (ex.: 928/1152, 1376/768, 1/1)", name: "coverRatio", widget: "string", required: false, default: "4/5" }
+      - { label: "Descrição curta", name: "summary", widget: "string", required: false }
+      - { label: "Descrição completa", name: "description", widget: "markdown", required: false }
+      - label: "Ferramentas usadas"
+        name: "tools"
+        widget: "list"
+        required: false
+        field: { label: "Ferramenta", name: "tool", widget: "string" }
+      - label: "Galeria de imagens"
+        name: "gallery"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Imagem", name: "src", widget: "image" }
+          - { label: "Legenda (opcional)", name: "caption", widget: "string", required: false }
+          - { label: "Proporção (opcional)", name: "ratio", widget: "string", required: false }
+      - label: "Vídeos (YouTube ou Vimeo)"
+        name: "videos"
+        widget: "list"
+        required: false
+        hint: "Cole apenas o link do YouTube ou Vimeo (não envie arquivos de vídeo)."
+        fields:
+          - label: "Link do YouTube ou Vimeo"
+            name: "url"
+            widget: "string"
+            pattern:
+              - "^(https?:\\/\\/)?(www\\.|m\\.)?(youtube\\.com\\/(watch\\?.*v=|shorts\\/|embed\\/|live\\/)|youtu\\.be\\/|vimeo\\.com\\/(video\\/)?|player\\.vimeo\\.com\\/video\\/).+"
+              - "Cole um link válido do YouTube (watch?v=, youtu.be/, shorts, embed) ou do Vimeo."
+          - { label: "Legenda (opcional)", name: "caption", widget: "string", required: false }
+      - { label: "Destaque (aparece primeiro no grid)", name: "featured", widget: "boolean", default: false }
+      - { label: "Ordem", name: "order", widget: "number", value_type: "int", default: 100 }
+      - { label: "Publicado", name: "published", widget: "boolean", default: true }
+
+  - name: "configuracoes"
+    label: "Configurações do Site"
+    files:
+      - label: "Textos, Foto e Links"
+        name: "settings"
+        file: "public/data/settings.json"
+        format: "json"
+        fields:
+          - { label: "Meu nome", name: "name", widget: "string", required: true }
+          - label: "Títulos do Hero (4 abas)"
+            name: "heroTitles"
+            widget: "object"
+            fields:
+              - { label: "Design", name: "design", widget: "string" }
+              - { label: "Audiovisual", name: "audiovisual", widget: "string" }
+              - { label: "Fotografia", name: "fotografia", widget: "string" }
+              - { label: "Contato", name: "contato", widget: "string" }
+          - { label: "Bio (seção Sobre)", name: "bio", widget: "text" }
+          - { label: "Minha foto (seção Sobre)", name: "photo", widget: "image" }
+          - { label: "Texto alternativo da foto", name: "photoAlt", widget: "string", required: false }
+          - { label: "Legenda da foto", name: "photoCaption", widget: "string", required: false }
+          - { label: "E-mail", name: "email", widget: "string" }
+          - { label: "WhatsApp (número exibido)", name: "whatsapp", widget: "string" }
+          - label: "Redes sociais"
+            name: "socials"
+            widget: "object"
+            fields:
+              - { label: "Instagram (URL)", name: "instagram", widget: "string", required: false }
+              - { label: "Instagram (@usuario)", name: "instagramLabel", widget: "string", required: false }
+              - { label: "Behance (URL)", name: "behance", widget: "string", required: false }
+              - { label: "LinkedIn (URL)", name: "linkedin", widget: "string", required: false }
+              - { label: "YouTube (URL)", name: "youtube", widget: "string", required: false }

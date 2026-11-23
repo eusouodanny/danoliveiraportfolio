@@ -1,0 +1,38 @@
+{
+  "title": "Esperança — Documentário",
+  "category": "audiovisual",
+  "year": 2025,
+  "client": "Projeto autoral (exemplo)",
+  "role": "Direção, fotografia e montagem",
+  "cover": "/img/av-documentario.jpg",
+  "coverAlt": "Pescador consertando redes na praia ao entardecer, com coqueiros ao fundo",
+  "coverRatio": "1376/768",
+  "summary": "Um curta sobre quem vive do mar no Litoral Norte.",
+  "description": "Curta documental que acompanha um pescador da costa de Entre Rios ao longo de um dia. Filmado com luz natural, do amanhecer ao pôr do sol, com montagem contemplativa e cor finalizada no DaVinci Resolve.",
+  "tools": [
+    "Premiere",
+    "DaVinci Resolve",
+    "After Effects"
+  ],
+  "gallery": [
+    {
+      "src": "/img/av-documentario.jpg",
+      "caption": "Frame do documentário Esperança",
+      "ratio": "1376/768"
+    },
+    {
+      "src": "/img/av-bastidores.jpg",
+      "caption": "Bastidores das filmagens com câmera de cinema no tripé",
+      "ratio": "1264/848"
+    }
+  ],
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "caption": ""
+    }
+  ],
+  "featured": true,
+  "order": 5,
+  "published": true
+}

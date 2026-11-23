@@ -1,0 +1,33 @@
+{
+  "title": "Maré — Identidade Visual",
+  "category": "design",
+  "year": 2025,
+  "client": "Maré Studio (cliente fictício)",
+  "role": "Direção de arte e identidade visual",
+  "cover": "/img/design-identidade.jpg",
+  "coverAlt": "Papelaria da marca Maré com símbolo circular preto e envelope azul-claro sobre papel cinza",
+  "coverRatio": "928/1152",
+  "summary": "Um símbolo circular que nasce do movimento das marés.",
+  "description": "Sistema de identidade para um estúdio de bem-estar no litoral baiano. O símbolo — um anel de traço espesso — representa o ciclo das marés e se desdobra em padrões, papelaria e sinalização. Paleta enxuta em preto, branco e azul-céu, com tipografia grotesca de alto contraste.",
+  "tools": [
+    "Illustrator",
+    "Photoshop",
+    "Figma"
+  ],
+  "gallery": [
+    {
+      "src": "/img/design-identidade.jpg",
+      "caption": "Conjunto de papelaria da identidade Maré",
+      "ratio": "928/1152"
+    },
+    {
+      "src": "/img/design-identidade-2.jpg",
+      "caption": "Cartão de visita preto com símbolo circular em relevo",
+      "ratio": "1200/896"
+    }
+  ],
+  "videos": [],
+  "featured": true,
+  "order": 1,
+  "published": true
+}

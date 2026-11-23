@@ -1,0 +1,32 @@
+{
+  "title": "Azul Noturno — Videoclipe",
+  "category": "audiovisual",
+  "year": 2024,
+  "client": "Artista independente (exemplo)",
+  "role": "Direção e color grading",
+  "cover": "/img/av-clipe.jpg",
+  "coverAlt": "Cantora em silhueta sob luz azul e magenta com fumaça no palco",
+  "coverRatio": "1376/768",
+  "summary": "Luz, fumaça e silêncio entre as notas.",
+  "description": "Videoclipe gravado em uma única noite, com luz contínua em azul e magenta e muita fumaça. A proposta foi construir uma atmosfera intimista, quase em silhueta, deixando a voz no centro.",
+  "tools": [
+    "Premiere",
+    "DaVinci Resolve"
+  ],
+  "gallery": [
+    {
+      "src": "/img/av-clipe.jpg",
+      "caption": "Frame do videoclipe Azul Noturno",
+      "ratio": "1376/768"
+    }
+  ],
+  "videos": [
+    {
+      "url": "https://vimeo.com/76979871",
+      "caption": ""
+    }
+  ],
+  "featured": false,
+  "order": 6,
+  "published": true
+}

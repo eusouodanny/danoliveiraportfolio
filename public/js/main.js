@@ -5,6 +5,79 @@ const root = document.documentElement;
 const year = document.querySelector('[data-year]');
 if (year) year.textContent = new Date().getFullYear();
 
+// Carrega configurações do CMS (/data/settings.json) mantendo o layout idêntico
+async function applySiteSettings() {
+  try {
+    const res = await fetch('/data/settings.json');
+    if (!res.ok) return;
+    const s = await res.json();
+
+    if (s.name) {
+      document.querySelectorAll('.nav__name, [data-site-name]').forEach((el) => { el.textContent = s.name; });
+      const firstName = s.name.trim().split(/\s+/)[0];
+      const sobreTitulo = document.getElementById('sobre-titulo');
+      if (sobreTitulo && firstName) sobreTitulo.textContent = `Oi, eu sou o ${firstName}.`;
+    }
+
+    if (s.heroTitles) {
+      for (const key of ['design', 'audiovisual', 'fotografia', 'contato']) {
+        const tab = document.getElementById(`tab-${key}`);
+        if (tab && s.heroTitles[key]) tab.dataset.title = s.heroTitles[key];
+      }
+      const heroTitle = document.querySelector('[data-title]');
+      if (heroTitle && s.heroTitles.design) heroTitle.textContent = s.heroTitles.design;
+    }
+
+    if (s.bio) {
+      const bioEl = document.querySelector('.about__bio');
+      if (bioEl) bioEl.textContent = s.bio;
+    }
+
+    if (s.photo) {
+      const pic = document.querySelector('.about__photo picture');
+      if (pic) {
+        const cdn = (w, fm) => `/.netlify/images?url=${encodeURIComponent(s.photo)}&w=${w}&fm=${fm}`;
+        const source = pic.querySelector('source');
+        const img = pic.querySelector('img');
+        if (source) source.srcset = `${cdn(480, 'avif')} 480w, ${cdn(800, 'avif')} 800w`;
+        if (img) {
+          img.src = cdn(800, 'webp');
+          img.srcset = `${cdn(480, 'webp')} 480w, ${cdn(800, 'webp')} 800w`;
+          if (s.photoAlt) img.alt = s.photoAlt;
+        }
+      }
+      const cap = document.querySelector('.about__photo figcaption');
+      if (cap && s.photoCaption) cap.textContent = s.photoCaption;
+    }
+
+    const channels = [...document.querySelectorAll('.channels .channel')];
+    const setChannel = (match, href, val) => {
+      const a = channels.find((el) => el.querySelector('.channel__k')?.textContent.toLowerCase().includes(match));
+      if (!a) return;
+      if (!href) { a.parentElement.hidden = true; return; }
+      a.parentElement.hidden = false;
+      a.href = href;
+      if (val) a.querySelector('.channel__v').textContent = val;
+    };
+    if (s.email) setChannel('e-mail', `mailto:${s.email}`, s.email);
+    if (s.whatsapp) {
+      const digits = s.whatsapp.replace(/\D/g, '');
+      const wa = digits.startsWith('55') ? digits : `55${digits}`;
+      setChannel('whatsapp', `https://wa.me/${wa}`, s.whatsapp);
+    }
+    if (s.socials) {
+      setChannel('instagram', s.socials.instagram, s.socials.instagramLabel);
+      setChannel('behance', s.socials.behance);
+      setChannel('linkedin', s.socials.linkedin);
+      setChannel('youtube', s.socials.youtube);
+    }
+  } catch {
+    // fallback silencioso para o conteúdo estático do HTML
+  }
+}
+
+await applySiteSettings();
+
 // Tema
 const tbtn = document.querySelector('[data-theme-toggle]');
 const syncTheme = () => {

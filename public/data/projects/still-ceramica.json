@@ -1,0 +1,27 @@
+{
+  "title": "Still — Cerâmica & Vidro",
+  "category": "fotografia",
+  "year": 2024,
+  "client": "Marca de decoração (cliente fictício)",
+  "role": "Fotografia de produto",
+  "cover": "/img/foto-produto.jpg",
+  "coverAlt": "Vaso de cerâmica e garrafa de vidro sobre pedestal cinza com sombras de sol",
+  "coverRatio": "1/1",
+  "summary": "Luz dura, sombra limpa, objeto em primeiro plano.",
+  "description": "Fotografia de produto para catálogo de uma marca de decoração. Luz do sol direta e fundos neutros para valorizar a textura da cerâmica e a transparência do vidro.",
+  "tools": [
+    "Lightroom",
+    "Photoshop"
+  ],
+  "gallery": [
+    {
+      "src": "/img/foto-produto.jpg",
+      "caption": "Still de vaso de cerâmica e garrafa de vidro",
+      "ratio": "1/1"
+    }
+  ],
+  "videos": [],
+  "featured": false,
+  "order": 11,
+  "published": true
+}

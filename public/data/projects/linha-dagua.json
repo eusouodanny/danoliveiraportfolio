@@ -1,0 +1,32 @@
+{
+  "title": "Linha d'Água",
+  "category": "fotografia",
+  "year": 2024,
+  "client": "Ensaio autoral (exemplo)",
+  "role": "Fotografia de paisagem e drone",
+  "cover": "/img/foto-litoral.jpg",
+  "coverAlt": "Praia deserta ao amanhecer com céu em tons pastel",
+  "coverRatio": "1264/848",
+  "summary": "O encontro entre o mar e a areia, visto de perto e do alto.",
+  "description": "Ensaio de paisagem pelas praias de Entre Rios e arredores, alternando horizontes amplos ao amanhecer com fotografias aéreas que transformam ondas em desenho.",
+  "tools": [
+    "Lightroom",
+    "Photoshop"
+  ],
+  "gallery": [
+    {
+      "src": "/img/foto-litoral.jpg",
+      "caption": "Praia ao amanhecer no Litoral Norte da Bahia",
+      "ratio": "1264/848"
+    },
+    {
+      "src": "/img/foto-litoral-2.jpg",
+      "caption": "Vista aérea de ondas turquesa encontrando a areia branca",
+      "ratio": "928/1152"
+    }
+  ],
+  "videos": [],
+  "featured": false,
+  "order": 9,
+  "published": true
+}

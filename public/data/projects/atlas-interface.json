@@ -1,0 +1,28 @@
+{
+  "title": "Atlas — Interface e Sistema Visual",
+  "category": "design",
+  "year": 2025,
+  "client": "Atlas (cliente fictício)",
+  "role": "UI design e direção visual",
+  "cover": "/img/design-app.jpg",
+  "coverAlt": "Notebook e celular exibindo interface minimalista com formas pretas e gradientes azuis",
+  "coverRatio": "1376/768",
+  "summary": "Uma interface feita de formas e respiro.",
+  "description": "Sistema visual e interface para um aplicativo de agenda criativa. Formas pretas sólidas, gradientes azul-céu e muito espaço em branco criam uma experiência calma, com microinterações animadas no After Effects.",
+  "tools": [
+    "Figma",
+    "Illustrator",
+    "After Effects"
+  ],
+  "gallery": [
+    {
+      "src": "/img/design-app.jpg",
+      "caption": "Interface do aplicativo Atlas em notebook e celular",
+      "ratio": "1376/768"
+    }
+  ],
+  "videos": [],
+  "featured": false,
+  "order": 4,
+  "published": true
+}

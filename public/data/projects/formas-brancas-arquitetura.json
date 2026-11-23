@@ -1,0 +1,26 @@
+{
+  "title": "Formas Brancas",
+  "category": "fotografia",
+  "year": 2023,
+  "client": "Ensaio autoral (exemplo)",
+  "role": "Fotografia de arquitetura",
+  "cover": "/img/foto-arquitetura.jpg",
+  "coverAlt": "Fachada branca curva de prédio modernista contra céu azul-claro",
+  "coverRatio": "928/1152",
+  "summary": "Curvas de concreto contra o céu.",
+  "description": "Estudo de arquitetura moderna explorando curvas, sombras duras e o azul do céu. Fotografias pensadas como composições gráficas, quase abstratas.",
+  "tools": [
+    "Lightroom"
+  ],
+  "gallery": [
+    {
+      "src": "/img/foto-arquitetura.jpg",
+      "caption": "Curvas de concreto de prédio modernista",
+      "ratio": "928/1152"
+    }
+  ],
+  "videos": [],
+  "featured": false,
+  "order": 10,
+  "published": true
+}

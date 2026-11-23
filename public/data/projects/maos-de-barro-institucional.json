@@ -1,0 +1,38 @@
+{
+  "title": "Mãos de Barro — Filme Institucional",
+  "category": "audiovisual",
+  "year": 2023,
+  "client": "Ateliê de cerâmica (cliente fictício)",
+  "role": "Roteiro, captação e edição",
+  "cover": "/img/av-institucional.jpg",
+  "coverAlt": "Mãos de artesão moldando argila no torno em ateliê iluminado",
+  "coverRatio": "1376/768",
+  "summary": "Do roteiro ao rec: a história de um ateliê.",
+  "description": "Filme institucional para um ateliê de cerâmica artesanal. Do roteiro à finalização, o filme mostra o processo de criação peça a peça, com planos detalhe, som ambiente e trilha original.",
+  "tools": [
+    "Premiere",
+    "After Effects",
+    "Lightroom"
+  ],
+  "gallery": [
+    {
+      "src": "/img/av-institucional.jpg",
+      "caption": "Frame do filme Mãos de Barro",
+      "ratio": "1376/768"
+    },
+    {
+      "src": "/img/av-bastidores.jpg",
+      "caption": "Equipe preparando a câmera no set",
+      "ratio": "1264/848"
+    }
+  ],
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "caption": ""
+    }
+  ],
+  "featured": false,
+  "order": 7,
+  "published": true
+}
